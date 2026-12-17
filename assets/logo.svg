@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="InkSight AI logo">
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="#182238"/>
+  <path d="M10 32C16 20 23 15 32 15s16 5 22 17c-6 12-13 17-22 17S16 44 10 32Z"
+        fill="none" stroke="#fff8ea" stroke-width="3.4" stroke-linejoin="round"/>
+  <path d="M25 23h15l-9.5 18" fill="none" stroke="#f0a35e" stroke-width="4.6"
+        stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

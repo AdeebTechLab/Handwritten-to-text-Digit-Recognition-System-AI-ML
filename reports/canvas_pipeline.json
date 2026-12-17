@@ -1,0 +1,6 @@
+{
+  "samples": 200,
+  "canvas_pipeline_accuracy": 0.99,
+  "correct": 198,
+  "method": "MNIST test digits rendered as ink on a 640x430 white board at random size/position, then app preprocessing, then model"
+}

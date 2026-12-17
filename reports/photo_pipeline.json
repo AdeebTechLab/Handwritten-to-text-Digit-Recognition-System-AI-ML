@@ -1,0 +1,8 @@
+{
+  "samples": 200,
+  "photo_pipeline_accuracy": 0.95,
+  "correct": 190,
+  "rejected_no_digit_found": 0,
+  "method": "MNIST test digits rendered as dark ink on light paper at random size/position/rotation with shadow and noise, then camera photo preprocessing, then model",
+  "note": "Synthetic paper photos. A real webcam capture still needs testing on the user's PC (localhost + camera permission)."
+}

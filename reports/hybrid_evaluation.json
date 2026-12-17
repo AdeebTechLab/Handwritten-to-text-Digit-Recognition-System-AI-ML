@@ -1,0 +1,175 @@
+{
+  "evaluated_at": "2026-12-17T12:05:32",
+  "number": {
+    "samples": 360,
+    "lengths": "2, 3, 4, 5, 6 and 8 digits, 60 numbers each",
+    "per_digit_accuracy": 0.9763313609467456,
+    "exact_match_rate": 0.9333333333333333,
+    "by_length": {
+      "2": {
+        "trials": 60,
+        "exact_match_rate": 0.9666666666666667,
+        "per_digit_accuracy": 0.9833333333333333
+      },
+      "3": {
+        "trials": 60,
+        "exact_match_rate": 0.9166666666666666,
+        "per_digit_accuracy": 0.9456521739130435
+      },
+      "4": {
+        "trials": 60,
+        "exact_match_rate": 0.9833333333333333,
+        "per_digit_accuracy": 0.983402489626556
+      },
+      "5": {
+        "trials": 60,
+        "exact_match_rate": 0.9166666666666666,
+        "per_digit_accuracy": 0.9767441860465116
+      },
+      "6": {
+        "trials": 60,
+        "exact_match_rate": 0.9333333333333333,
+        "per_digit_accuracy": 0.9752066115702479
+      },
+      "8": {
+        "trials": 60,
+        "exact_match_rate": 0.8833333333333333,
+        "per_digit_accuracy": 0.9833679833679834
+      }
+    },
+    "examples": {
+      "2026": {
+        "read_as": "2026",
+        "words": "two thousand twenty-six"
+      },
+      "12345": {
+        "read_as": "12345",
+        "words": "twelve thousand three hundred forty-five"
+      },
+      "9876543210": {
+        "read_as": "9876543210",
+        "words": "nine billion eight hundred seventy-six million five hundred forty-three thousand two hundred ten"
+      }
+    },
+    "method": "MNIST test digits composed into separated numbers on a page, segmented and read by the digit CNN"
+  },
+  "words": {
+    "samples": 100,
+    "per_letter_accuracy": 0.9235737351991389,
+    "exact_match_rate": 0.27,
+    "per_word": {
+      "MUHAMMAD AKHTAR": {
+        "trials": 25,
+        "exact_match_rate": 0.36,
+        "per_letter_accuracy": 0.9457142857142857,
+        "example_reading": "MUHAMMAD A T HTAR"
+      },
+      "HELLO": {
+        "trials": 25,
+        "exact_match_rate": 0.04,
+        "per_letter_accuracy": 0.888,
+        "example_reading": "HEL I O"
+      },
+      "COMPUTER": {
+        "trials": 25,
+        "exact_match_rate": 0.64,
+        "per_letter_accuracy": 0.98,
+        "example_reading": "COMPUTER"
+      },
+      "TWENTY FIVE": {
+        "trials": 25,
+        "exact_match_rate": 0.04,
+        "per_letter_accuracy": 0.8661417322834646,
+        "example_reading": "TWENTY F IO V E"
+      }
+    },
+    "method": "held-out EMNIST test letters composed into separated capital-letter words on a page"
+  },
+  "signs_hand_drawn": {
+    "samples": 510,
+    "accuracy": 0.9098039215686274,
+    "per_sign": {
+      "+": {
+        "trials": 30,
+        "accuracy": 1.0
+      },
+      "-": {
+        "trials": 30,
+        "accuracy": 1.0
+      },
+      "=": {
+        "trials": 30,
+        "accuracy": 1.0
+      },
+      "%": {
+        "trials": 30,
+        "accuracy": 1.0
+      },
+      "@": {
+        "trials": 30,
+        "accuracy": 1.0
+      },
+      "#": {
+        "trials": 30,
+        "accuracy": 1.0
+      },
+      "$": {
+        "trials": 30,
+        "accuracy": 1.0
+      },
+      "?": {
+        "trials": 30,
+        "accuracy": 1.0
+      },
+      "!": {
+        "trials": 30,
+        "accuracy": 1.0
+      },
+      "*": {
+        "trials": 30,
+        "accuracy": 1.0
+      },
+      "/": {
+        "trials": 30,
+        "accuracy": 1.0
+      },
+      ".": {
+        "trials": 30,
+        "accuracy": 0.9333333333333333
+      },
+      ",": {
+        "trials": 30,
+        "accuracy": 0.0
+      },
+      ":": {
+        "trials": 30,
+        "accuracy": 1.0
+      },
+      ";": {
+        "trials": 30,
+        "accuracy": 0.5333333333333333
+      },
+      "(": {
+        "trials": 30,
+        "accuracy": 1.0
+      },
+      ")": {
+        "trials": 30,
+        "accuracy": 1.0
+      }
+    },
+    "method": "hand-drawn style pen-stroke samples with jitter and thickness variation, 30 per sign"
+  },
+  "signature": {
+    "threshold": 70.0,
+    "genuine_trials": 20,
+    "genuine_similarity_min": 95.17490460332247,
+    "genuine_similarity_mean": 97.6331953581676,
+    "genuine_matched": 20,
+    "different_trials": 20,
+    "different_similarity_max": 67.90029958899233,
+    "different_similarity_mean": 57.80014006765096,
+    "different_matched": 0,
+    "method": "synthetic signature-like patterns with scale, shift, thickness and jitter variation; enrolled 5 samples, 20 genuine variations, 20 clearly different patterns. Similarity scores only, not an accuracy claim."
+  }
+}
