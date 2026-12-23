@@ -1,0 +1,26 @@
+# Alternative deployment on Render (one web service).
+# Primary deployment is Streamlit Community Cloud — see the
+# Deployment section in README.md. This file is only for the
+# Render alternative; it does not affect Streamlit Cloud.
+#
+# Honest limit: TensorFlow is heavy and the free Render plan has
+# 512 MB of memory, so this service may run out of memory or start
+# slowly on the free plan. Streamlit Community Cloud is the safer
+# free choice for this project.
+#
+# No real secret value is stored here. The app needs no API key.
+services:
+  - type: web
+    name: inksight-ai-digit-recognition
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: streamlit run app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true
+    healthCheckPath: /_stcore/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.3"
+      # Public hosting: signature enrollment stays off because the
+      # server disk is shared by all visitors and wiped on restart.
+      - key: INKSIGHT_PUBLIC_HOSTING
+        value: "1"

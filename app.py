@@ -16,6 +16,7 @@ Run with:  streamlit run app.py
 from __future__ import annotations
 
 import io
+import os
 from datetime import datetime
 from pathlib import Path
 
@@ -307,8 +308,42 @@ def auto_result_panel() -> None:
                     value_column.write(ui.format_percent(score))
 
 
+def public_hosting() -> bool:
+    """True when INKSIGHT_PUBLIC_HOSTING is set (env var or secret).
+
+    Signature samples are stored in one shared folder on the server
+    disk. On a public cloud host that folder would be shared by
+    every visitor and wiped on restart, so enrollment is disabled
+    there. Local runs never set this flag and are unchanged.
+    """
+    value = os.environ.get("INKSIGHT_PUBLIC_HOSTING", "")
+    if not value:
+        try:
+            value = str(st.secrets.get("INKSIGHT_PUBLIC_HOSTING", ""))
+        except Exception:
+            value = ""
+    enabled = value.strip().lower() in {"1", "true", "yes"}
+    if enabled:
+        # Let src.auto_detect use the same flag for its message.
+        os.environ["INKSIGHT_PUBLIC_HOSTING"] = "1"
+    return enabled
+
+
 def enroll_expander(image, source: str) -> None:
     """Compact signature enrollment, on the same one page."""
+    if public_hosting():
+        with st.expander("Enroll signature pattern · local only"):
+            html(
+                '<p class="ws-panel-sub">Signature enrollment is '
+                "turned off on this public website. Samples would "
+                "be stored in one shared folder on the server, "
+                "where other visitors could replace or delete "
+                "them, and the folder is wiped when the server "
+                "restarts. Run InkSight AI on your own computer "
+                "to enroll and check your signature pattern; "
+                "samples then stay only on that computer.</p>"
+            )
+        return
     enrollment = load_enrollment()
     samples = st.session_state.sig_samples
     status = (

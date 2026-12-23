@@ -32,6 +32,7 @@ shapes are real: a lone B can look like a 6, a lone S like a 5.
 
 from __future__ import annotations
 
+import os
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -233,8 +234,16 @@ def recognise_auto(
         and best_character < 0.90
         and not (sign and sign.sign in {"-", "="} and sign_confidence >= 0.60)
     ):
+        public_hosting = os.environ.get(
+            "INKSIGHT_PUBLIC_HOSTING", ""
+        ).strip().lower() in {"1", "true", "yes"}
         detail = (
-            "This looks like a signature pattern. Enroll your pattern "
+            "This looks like a signature pattern. Signature "
+            "enrollment is turned off on this public website; run "
+            "InkSight AI on your own computer to enroll and check "
+            "your pattern."
+            if signature is None and public_hosting
+            else "This looks like a signature pattern. Enroll your pattern "
             "first (write it 5 times in the Enroll signature box "
             "below), then the system will match it to your name."
             if signature is None

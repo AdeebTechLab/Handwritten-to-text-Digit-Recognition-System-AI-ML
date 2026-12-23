@@ -85,9 +85,9 @@ Training charts, sample predictions, and a confusion matrix are in the
 
 ## Hybrid models and measured accuracy
 
-99% is the target for every mode. The figures below are measured on
-held-out test data and shown exactly as measured — a mode below 99%
-is reported below 99%, with the writing guidance that works best.
+The figures below are measured on held-out test data and shown
+exactly as measured, with the writing guidance that works best.
+No mode is claimed perfect.
 Full details are in `model/hybrid_metrics.json` and
 `reports/hybrid_evaluation.json`, and on the Model information page.
 
@@ -214,6 +214,94 @@ once and try again:
 Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 ```
 
+## Deployment
+
+InkSight AI deploys as **one Streamlit app**. The same `app.py`
+serves the frontend page and runs the backend models, so the
+frontend and backend are not deployed separately. There is no
+separate frontend to put on Vercel: the drawing canvas, camera,
+upload, and prediction all live in this one Streamlit app, and
+the trained model files in `model/` must sit next to it.
+
+**Recommended host: Streamlit Community Cloud** (free, connected
+directly to this GitHub repository). It fits this project better
+than a small general web server because TensorFlow is heavy and
+needs more memory than a 512 MB free plan gives.
+
+The app needs **no API key and no database**. The only setting
+below turns signature enrollment off on the public website, for
+the privacy reason explained at the end of this section.
+
+### Deploy on Streamlit Community Cloud
+
+1. Push this repository to GitHub. The model files in `model/`
+   are part of the repository and must be pushed with it.
+2. Go to [share.streamlit.io](https://share.streamlit.io), sign
+   in with GitHub, and choose **Create app**.
+3. Select this repository, branch `main`, and main file path
+   `app.py`.
+4. Open **Advanced settings** and choose **Python 3.12**. This
+   project pins Python 3.12 (`.python-version`) because
+   TensorFlow 2.18 and the other pinned packages in
+   `requirements.txt` are tested on it.
+5. In the **Secrets** box in Advanced settings, add this one
+   line, then save:
+
+   ```toml
+   INKSIGHT_PUBLIC_HOSTING = "1"
+   ```
+
+6. Choose **Deploy**. The first build takes several minutes
+   because TensorFlow is a large package. Streamlit Cloud reads
+   `requirements.txt` and `.streamlit/config.toml` from the
+   repository by itself; no other config file is needed.
+7. When the app opens, verify it like a visitor: draw one big
+   digit and press **Recognise**, then test **Upload** with a
+   photo of a handwritten digit, then test **Camera** and press
+   **Allow** when the browser asks. The camera works on the
+   deployed site because Streamlit Cloud serves it over HTTPS;
+   browsers block cameras on plain HTTP addresses.
+
+### Free plan: what to expect
+
+- The free app sleeps after a period with no visitors. The next
+  visitor sees a wake-up screen and waits while the app and the
+  models load again. This is normal on the free plan, not an
+  error.
+- TensorFlow plus three CNN models is heavy. The first
+  prediction after waking is slower than later ones, and a very
+  busy moment can make the app restart. If that happens often,
+  the app needs a larger hosting plan; the code does not change.
+- History lives in each visitor's browser session. Refreshing
+  the page starts a fresh history, for every visitor separately.
+
+### Signature enrollment on the public website
+
+Signature samples are stored in `data/signature/` on the disk of
+the computer running the app. On your own computer that is
+private and correct. On a public cloud host, that same folder
+would be shared by every visitor — anyone could replace or
+delete the enrolled pattern — and the cloud disk is wiped
+whenever the app restarts, so the pattern would also disappear
+without warning.
+
+That is why `INKSIGHT_PUBLIC_HOSTING = "1"` turns enrollment off
+on the deployed site, and the page says so plainly. Signature
+enrollment and checking remain a local feature: run the app on
+your own computer, and samples stay only on that computer. Never
+commit `data/signature/` to GitHub.
+
+### Alternative: Render
+
+`render.yaml` in this repository contains a ready Render setup
+(one web service, `streamlit run app.py` on Render's `$PORT`,
+health check `/_stcore/health`, and
+`INKSIGHT_PUBLIC_HOSTING=1` already set). In Render, choose
+**New → Blueprint** and select this repository. Honest limit:
+the free Render plan has 512 MB of memory, and TensorFlow may
+run out of memory or start very slowly there. Use Render only
+with a larger plan, or stay with Streamlit Community Cloud.
+
 ## Retrain the model
 
 ```powershell
@@ -260,8 +348,8 @@ python scripts\evaluate_photo_pipeline.py --samples 200
 
 The second script imitates camera photos — digits on paper with
 rotation, shadow, and noise — and measures detection accuracy on
-them. On the shipped model these checks scored 198/200 (99.00%) for
-canvas-style input and 190/200 (95.00%) for synthetic paper photos;
+them. On the shipped model these checks scored 198 of 200 for
+canvas-style input and 190 of 200 for synthetic paper photos;
 see `reports/canvas_pipeline.json` and `reports/photo_pipeline.json`. A real webcam capture should still be tried once on your own
 PC, since camera permission and lighting depend on your machine.
 
@@ -295,7 +383,9 @@ PC, since camera permission and lighting depend on your machine.
   `data/signature/` on this computer. The app never uploads them.
   That folder is git-ignored and excluded from ZIPs; do not add it
   to GitHub or share it. Use **Delete enrolled pattern** to remove
-  it.
+  it. On the public deployed website enrollment is turned off
+  (`INKSIGHT_PUBLIC_HOSTING`), because a cloud disk is shared by
+  all visitors and wiped on restart — see "Deployment" above.
 - Very unclear handwriting can still be misread. When the model is
   unsure, the app says so and asks for a clearer drawing.
 - History lives in the browser session. Refreshing the page starts a
